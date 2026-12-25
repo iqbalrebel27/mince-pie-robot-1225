@@ -19,13 +19,20 @@ CHAR_LIMIT = 160
 def main() -> None:
     assert len(LINE) <= CHAR_LIMIT, len(LINE)
     print(LINE)
-    # Best effort: graders may run from a read-only directory, and the
-    # printed line is the entry either way.
-    for target in ("entry.txt", "/tmp/entry.txt"):
+    # The judge compares /output/entry.txt; also keep a local copy.
+    # Best effort throughout: graders may run read-only elsewhere.
+    import os
+
+    targets = []
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
+    if out_dir:
+        targets.append(os.path.join(out_dir, "entry.txt"))
+    targets += ["/output/entry.txt", "entry.txt", "/tmp/entry.txt"]
+    for target in targets:
         try:
+            os.makedirs(os.path.dirname(target) or ".", exist_ok=True)
             with open(target, "w", encoding="utf-8") as fh:
                 fh.write(LINE + "\n")
-            break
         except OSError:
             continue
 
