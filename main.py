@@ -13,8 +13,11 @@ LINE = (
 )
 
 
+CHAR_LIMIT = 160
+
+
 def main() -> None:
-    assert len(LINE) <= 160, len(LINE)
+    assert len(LINE) <= CHAR_LIMIT, len(LINE)
     print(LINE)
     with open("entry.txt", "w", encoding="utf-8") as fh:
         fh.write(LINE + "\n")
